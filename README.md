@@ -10,7 +10,7 @@ Instead of manually searching through lengthy documents, users can retrieve rele
 
 ## Project Structure
 
-
+```text
 notebooklm-rag-assistant/
 │
 ├── app.py
