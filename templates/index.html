@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotebookLM Local</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>NotebookLM Local</h1>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <div>
+        <h2>Sources (.pdf, .txt, .md)</h2>
+        <form id="upload-form" class="upload-box">
+          <input id="file-input" type="file" name="file" accept=".pdf,.txt,.md" required />
+          <button id="upload-btn" type="submit">Importer et indexer</button>
+        </form>
+        <div id="upload-status" class="status"></div>
+      </div>
+
+      <div>
+        <h2>Documents indexés</h2>
+        <ul id="sources-list" class="sources-list"></ul>
+      </div>
+
+      <div class="aside-footer">
+        <button id="reset-btn" type="button" class="secondary full-width">
+          Réinitialiser les sources
+        </button>
+      </div>
+    </aside>
+
+    <main class="chat-panel">
+      <div class="chat-header">
+        <h2>Discussion</h2>
+        <button id="new-chat-btn" type="button" class="secondary small-btn">Nouvelle conversation</button>
+      </div>
+
+      <div id="chat-thread" class="chat-thread" aria-live="polite"></div>
+
+      <div class="chat-tools">
+        <label for="source-select" class="tools-label">Document :</label>
+        <select id="source-select">
+          <option value="">Tous les documents</option>
+        </select>
+        <button id="summary-btn" type="button" class="tool-btn">📝 Résumé</button>
+        <button id="qcm-btn" type="button" class="tool-btn">✅ QCM</button>
+      </div>
+
+      <form id="ask-form" class="qa-form">
+        <textarea
+          id="question-input"
+          rows="1"
+          placeholder="Posez une question sur vos documents (Entrée pour envoyer, Maj+Entrée pour aller à la ligne)"
+          required
+        ></textarea>
+        <button id="ask-btn" type="submit">Envoyer</button>
+      </form>
+      <div id="ask-status" class="status"></div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
