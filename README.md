@@ -13,7 +13,14 @@ Instead of manually searching through lengthy documents, users can retrieve rele
 ```text
 notebooklm-rag-assistant/
 │
-├── app.py
 ├── services/
+│   ├── ingestion.py
+│   ├── rag_chain.py
+│   └── vectorstore.py
 ├── static/
-└── templates/
+│   ├── app.js
+│   └── style.css
+├── templates/
+│   └── index.html
+├── README.md
+└── app.py
